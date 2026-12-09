@@ -12,7 +12,7 @@ services:
     volumes:
       - ${MYSQL_VOLUME}:/var/lib/mysql
     networks:
-      - backend
+      - database
     healthcheck:
       test: [
         "CMD",
@@ -85,7 +85,7 @@ services:
       ms-payroll-employees-delete:
         condition: service_healthy
     networks:
-      - backend
+      - gateway
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost/health"]
       interval: 10s
@@ -93,7 +93,11 @@ services:
       retries: 5
 
 networks:
+  gateway:
+    driver: bridge
   backend:
+    driver: bridge
+  database:
     driver: bridge
 #  isolated:
  #   internal: true   # No external connectivity
