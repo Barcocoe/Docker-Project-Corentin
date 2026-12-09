@@ -13,6 +13,7 @@ services:
       - ${MYSQL_VOLUME}:/var/lib/mysql
     networks:
       - database
+      - backend
     healthcheck:
       test: [
         "CMD",
@@ -45,6 +46,7 @@ services:
       SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
     networks:
       - backend
+      - gateway
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
       interval: 10s
@@ -86,6 +88,7 @@ services:
         condition: service_healthy
     networks:
       - gateway
+      - backend
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost/health"]
       interval: 10s
