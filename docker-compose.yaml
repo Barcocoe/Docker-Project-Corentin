@@ -100,10 +100,10 @@ networks:
     driver: bridge
   backend:
     driver: bridge
+    internal: true
   database:
     driver: bridge
-#  isolated:
- #   internal: true   # No external connectivity
+    internal: true   # No external connectivity
 
 volumes:
   mysql-payroll-data:
